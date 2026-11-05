@@ -7,8 +7,8 @@ export default async function handler(req: any, res: any) {
     const { password } = req.body;
     
     // Fallbacks to maintain current behavior before environment variables are set in Vercel
-    const userPass = process.env.USER_PASSWORD || '2727';
-    const adminPass = process.env.ADMIN_PASSWORD || '727272';
+    const userPass = process.env.USER_PASSWORD || '2888';
+    const adminPass = process.env.ADMIN_PASSWORD || '828282';
 
     if (password === userPass) {
       return res.status(200).json({ success: true, isAdmin: false });

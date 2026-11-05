@@ -37,8 +37,8 @@ export default defineConfig({
             req.on('end', () => {
               try {
                 const { password } = JSON.parse(body);
-                const userPass = process.env.USER_PASSWORD || '2727';
-                const adminPass = process.env.ADMIN_PASSWORD || '727272';
+                const userPass = process.env.USER_PASSWORD || '2888';
+                const adminPass = process.env.ADMIN_PASSWORD || '828282';
                 
                 res.setHeader('Content-Type', 'application/json');
                 if (password === userPass) {
@@ -77,6 +77,6 @@ export default defineConfig({
     }
   ],
   define: {
-    __APP_VERSION__: JSON.stringify('v1.26')
+    __APP_VERSION__: JSON.stringify('v1.27')
   }
 })

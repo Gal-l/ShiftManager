@@ -1,4 +1,4 @@
-export const EMPLOYEES = ["Gal", "Amiel", "Kobi", "Omer", "Idan", "Lital"];
+export const EMPLOYEES = ["Gal", "Amiel", "Kobi", "Omer", "Idan", "Yotam"];
 export const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"];
 
 export type PreferenceStatus = "prefer" | "prefer not" | "can not" | "neutral";
