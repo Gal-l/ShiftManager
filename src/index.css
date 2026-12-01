@@ -1363,18 +1363,11 @@ h3 {
 
 .status-cell {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 4px;
 }
 
-.status-badge.no-early {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  color: #c4b5fd;
-  background: rgba(139, 92, 246, 0.18);
-}
 
 /* ---------- Admin ---------- */
 .admin-panel {
@@ -1804,9 +1797,14 @@ h3 {
 }
 
 /* ---------- Compact labels on phones ---------- */
-.label-short,
-.overall-legend {
+.label-short {
   display: none;
+}
+
+.overall-legend {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
 }
 
 @media (max-width: 640px) {
@@ -1819,12 +1817,6 @@ h3 {
     vertical-align: -2px;
   }
 
-  .overall-legend {
-    display: block;
-    margin-top: 12px;
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-  }
 
   .overall-table th,
   .overall-table td {
@@ -1846,5 +1838,64 @@ h3 {
   .action-group > button {
     white-space: nowrap;
     padding: 12px 12px;
+  }
+}
+
+/* ---------- "No early" = sunrise with a slash ---------- */
+.no-early-icon {
+  position: relative;
+  display: inline-flex;
+  line-height: 0;
+}
+
+.no-early-icon::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 125%;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.no-early-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.14);
+}
+
+/* Phones: the no-early sun sits on the preference's corner so it adds no width */
+@media (max-width: 640px) {
+  .status-cell {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .no-early-mark {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #3a2f14;
+    border: 1px solid rgba(251, 191, 36, 0.6);
+  }
+
+  .no-early-mark svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .no-early-mark .no-early-icon::after {
+    height: 1.5px;
   }
 }

@@ -1,4 +1,5 @@
-import { AlarmClockOff, Users, Check, Minus, Ban } from 'lucide-react';
+import { Users, Check, Minus, Ban } from 'lucide-react';
+import NoEarlyIcon from './NoEarlyIcon';
 import { DAYS, EMPLOYEES, Preference } from '../lib/scheduler';
 
 interface OverallViewProps {
@@ -67,8 +68,8 @@ export default function OverallView({ preferences }: OverallViewProps) {
                         )}
                         {status === 'neutral' && <span className="status-badge neutral">-</span>}
                         {pref?.no_early && status !== 'can not' && (
-                          <span className="status-badge no-early" title="Can come, but not early">
-                            <AlarmClockOff size={12} /> <span className="label-long">No early</span>
+                          <span className="no-early-mark" title="Can come, but not early">
+                            <NoEarlyIcon size={14} />
                           </span>
                         )}
                       </div>
@@ -82,7 +83,7 @@ export default function OverallView({ preferences }: OverallViewProps) {
       </div>
       <p className="overall-legend">
         <Check size={12} className="inline-icon" /> prefer · <Minus size={12} className="inline-icon" /> prefer not ·{' '}
-        <Ban size={12} className="inline-icon" /> can't · <AlarmClockOff size={12} className="inline-icon" /> no early
+        <Ban size={12} className="inline-icon" /> can't · <NoEarlyIcon size={13} className="inline-icon" /> can come, but not early
       </p>
     </>
   );

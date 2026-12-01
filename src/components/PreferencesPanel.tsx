@@ -1,4 +1,5 @@
-import { Check, Ban, Minus, Loader2, Save, AlarmClockOff, Settings2 } from 'lucide-react';
+import { Check, Ban, Minus, Loader2, Save, Settings2 } from 'lucide-react';
+import NoEarlyIcon from './NoEarlyIcon';
 import { DAYS, PreferenceStatus } from '../lib/scheduler';
 import { getDateForDay } from '../lib/dateUtils';
 
@@ -38,7 +39,7 @@ export default function PreferencesPanel({
       <p className="panel-hint">
         Tap to choose, tap again to clear. Days you leave empty are fine either way.
         <br />
-        <AlarmClockOff size={13} className="inline-icon" /> <strong>No early</strong> = I can come, but don't make me the early one.
+        <NoEarlyIcon size={13} className="inline-icon" /> <strong>No early</strong> = I can come, but don't make me the early one.
       </p>
 
       <div className="prefs-list">
@@ -59,7 +60,7 @@ export default function PreferencesPanel({
                   aria-pressed={pref.noEarly && !cantCome}
                   title="I can come, but not early"
                 >
-                  <AlarmClockOff size={14} />
+                  <NoEarlyIcon size={14} />
                   No early
                 </button>
               </div>
