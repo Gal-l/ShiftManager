@@ -1,22 +1,34 @@
-import { Routes, Route, useNavigate } from 'react-router-dom';
+import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
+import { LogOut } from 'lucide-react';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 
 function App() {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleLogout = () => {
+    localStorage.removeItem('pickoshifts_current_user');
+    localStorage.removeItem('pickoshifts_user_type');
+    navigate('/');
+  };
 
   return (
     <>
       <header className="app-header">
-        <a href="/" className="logo-container" onClick={(e) => { e.preventDefault(); navigate('/'); }} style={{ alignItems: 'baseline' }}>
-          <img src="/logo.png" alt="PickoShifts Logo" className="logo-image" style={{ alignSelf: 'center' }} />
+        <a href="/" className="logo-container" onClick={(e) => { e.preventDefault(); navigate('/'); }}>
+          <img src="/logo.png" alt="PickoShifts Logo" className="logo-image" />
           <h1 className="gradient-text">PickoShifts</h1>
-          <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginLeft: '4px' }}>
-            {__APP_VERSION__}
-          </span>
+          <span className="app-version">{__APP_VERSION__}</span>
         </a>
+        {location.pathname === '/dashboard' && (
+          <button className="glass-button compact" onClick={handleLogout} title="Switch user / log out">
+            <LogOut size={16} />
+            <span className="hide-on-small">Switch user</span>
+          </button>
+        )}
       </header>
-      
+
       <main className="main-content">
         <Routes>
           <Route path="/" element={<Login />} />

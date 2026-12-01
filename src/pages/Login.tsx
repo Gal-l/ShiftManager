@@ -65,10 +65,10 @@ export default function Login() {
         {!isUnlocked ? (
           <>
             <h2>Enter Password</h2>
-            <p style={{ color: 'var(--text-secondary)', marginTop: '8px' }}>
+            <p className="auth-subtitle">
               Please enter the access code to continue
             </p>
-            <div style={{ marginTop: '24px' }}>
+            <div className="auth-field">
               <input 
                 type="password"
                 placeholder="Enter Password"
@@ -80,25 +80,13 @@ export default function Login() {
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') handleUnlock();
                 }}
-                style={{ 
-                  width: '100%', 
-                  padding: '12px 16px', 
-                  borderRadius: '12px', 
-                  border: `1px solid ${error ? '#ef4444' : 'var(--glass-border)'}`, 
-                  background: 'rgba(0,0,0,0.2)',
-                  color: 'var(--text-primary)',
-                  fontFamily: 'inherit',
-                  fontSize: '1rem',
-                  outline: 'none',
-                  boxShadow: error ? '0 0 0 1px #ef4444' : 'none',
-                  transition: 'all 0.2s'
-                }}
+                className={`text-input ${error ? 'error' : ''}`}
+                autoFocus
               />
-              {error && <p style={{ color: '#ef4444', fontSize: '0.85rem', marginTop: '6px', textAlign: 'left' }}>Incorrect password. Hint: Operator</p>}
+              {error && <p className="input-error">Incorrect password. Hint: Operator</p>}
             </div>
             <button
-              className="primary-button"
-              style={{ width: '100%', marginTop: '24px' }}
+              className="primary-button auth-submit"
               disabled={!password || isAuthenticating}
               onClick={handleUnlock}
             >
@@ -109,7 +97,7 @@ export default function Login() {
         ) : (
           <>
             <h2>Who are you?</h2>
-            <p style={{ color: 'var(--text-secondary)', marginTop: '8px' }}>
+            <p className="auth-subtitle">
               Select your name to manage your shifts
             </p>
 
@@ -129,8 +117,7 @@ export default function Login() {
             </div>
 
             <button
-              className="primary-button"
-              style={{ width: '100%', marginTop: '24px' }}
+              className="primary-button auth-submit"
               disabled={!selectedUser}
               onClick={handleLogin}
             >

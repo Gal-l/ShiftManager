@@ -77,6 +77,6 @@ export default defineConfig({
     }
   ],
   define: {
-    __APP_VERSION__: JSON.stringify('v1.27')
+    __APP_VERSION__: JSON.stringify('v1.28')
   }
 })

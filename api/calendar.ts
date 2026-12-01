@@ -66,7 +66,7 @@ export default async function handler(req: any, res: any) {
   }
 
   // Group by date
-  // shifts have: week (e.g., "2026-07-26"), day (e.g., "Sunday"), employee (e.g., "Gal")
+  // shifts have: week (e.g., "2026-07-26"), day (e.g., "Sunday"), employee (e.g., "Gal"), early (boolean)
   const shiftsByDate: Record<string, string[]> = {};
 
   (shifts || []).forEach(shift => {
@@ -82,7 +82,12 @@ export default async function handler(req: any, res: any) {
     if (!shiftsByDate[icsDate]) {
       shiftsByDate[icsDate] = [];
     }
-    shiftsByDate[icsDate].push(shift.employee);
+    // The early person is listed first and marked
+    if (shift.early) {
+      shiftsByDate[icsDate].unshift(`${shift.employee} (early)`);
+    } else {
+      shiftsByDate[icsDate].push(shift.employee);
+    }
   });
 
   // Generate ICS Feed

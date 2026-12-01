@@ -59,3 +59,14 @@ export function getDateForDay(weekId: string, dayName: string): string {
   dateObj.setDate(dateObj.getDate() + dayIndex);
   return dateObj.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 }
+
+/** e.g. "Dec 6 – Dec 10" (Sunday to Thursday) */
+export function formatWeekRange(weekId: string): string {
+  return `${getDateForDay(weekId, 'Sunday')} – ${getDateForDay(weekId, 'Thursday')}`;
+}
+
+/** Name of today's day if it is a work day, otherwise null */
+export function getTodayDayName(): string | null {
+  const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"];
+  return DAYS[new Date().getDay()] ?? null;
+}
