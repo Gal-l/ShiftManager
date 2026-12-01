@@ -1,6 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Wand2, Loader2, Trash2, Edit2, Send, CheckCheck } from 'lucide-react';
+import {
+  ChevronLeft, ChevronRight, Calendar as CalendarIcon, Wand2, Loader2, Trash2, Edit2, Send, CheckCheck,
+  CalendarPlus, CalendarCheck, History, Users, Crown, LucideIcon,
+} from 'lucide-react';
 import {
   DAYS, EMPLOYEES, Preference, Shift, PreferenceStatus, EmployeeSettings, EmployeeSettingsMap, generateSchedule,
 } from '../lib/scheduler';
@@ -406,12 +409,12 @@ export default function Dashboard() {
   const showAdminActions = isAdmin && (isCurrentView || viewMode === 'overall');
   const isThisWeek = weekId === thisWeekId;
 
-  const tabs: { id: ViewMode; label: string }[] = [
-    { id: 'next-week', label: 'Next Week' },
-    { id: 'this-week', label: 'This Week' },
-    { id: 'history', label: 'History' },
-    { id: 'overall', label: 'Overall' },
-    ...(isAdmin ? [{ id: 'admin' as ViewMode, label: '👑 Admin' }] : []),
+  const tabs: { id: ViewMode; label: string; icon: LucideIcon }[] = [
+    { id: 'next-week', label: 'Next Week', icon: CalendarPlus },
+    { id: 'this-week', label: 'This Week', icon: CalendarCheck },
+    { id: 'history', label: 'History', icon: History },
+    { id: 'overall', label: 'Overall', icon: Users },
+    ...(isAdmin ? [{ id: 'admin' as ViewMode, label: 'Admin', icon: Crown }] : []),
   ];
 
   const weekTag = weekId === thisWeekId ? ' · this week' : weekId === nextWeekId ? ' · next week' : '';
@@ -438,10 +441,11 @@ export default function Dashboard() {
               key={t.id}
               role="tab"
               aria-selected={viewMode === t.id}
-              className={`tab-btn ${viewMode === t.id ? 'active' : ''}`}
+              className={`tab-btn ${viewMode === t.id ? 'active' : ''} ${t.id === 'admin' ? 'admin-tab' : ''}`}
               onClick={() => setViewMode(t.id)}
             >
-              {t.label}
+              <t.icon size={16} />
+              <span>{t.label}</span>
             </button>
           ))}
         </nav>
@@ -449,19 +453,24 @@ export default function Dashboard() {
 
       {showsWeekNav && (
         <div className="history-toolbar">
-          <button className="glass-button compact" onClick={() => goToWeek(getPreviousWeekId(weekId))}>
-            <ChevronLeft size={16} /> Previous
+          <button
+            className="glass-button compact"
+            onClick={() => goToWeek(getPreviousWeekId(weekId))}
+            aria-label="Previous week"
+          >
+            <ChevronLeft size={16} /> <span className="hide-on-small">Previous</span>
           </button>
           <span className="history-label">{formatWeekRange(weekId)}{weekTag}</span>
           <button
             className="glass-button compact"
             onClick={() => goToWeek(getNextWeekFromId(weekId))}
             disabled={weekId >= nextWeekId}
+            aria-label="Next week"
           >
-            Next <ChevronRight size={16} />
+            <span className="hide-on-small">Next</span> <ChevronRight size={16} />
           </button>
           {!isThisWeek && (
-            <button className="glass-button compact" onClick={() => goToWeek(thisWeekId)}>
+            <button className="glass-button compact history-back" onClick={() => goToWeek(thisWeekId)}>
               Back to This Week
             </button>
           )}
@@ -510,7 +519,7 @@ export default function Dashboard() {
                 Schedule
                 {isAdmin && isReleased && <span className="released-tag"><CheckCheck size={14} /> Released</span>}
                 {isAdmin && isManualEditMode && showAdminActions && (
-                  <span className="editing-tag">Editing · drag to move, ☀ to set early</span>
+                  <span className="editing-tag">Editing · tap a name to move, ☀ to set early</span>
                 )}
               </h3>
 

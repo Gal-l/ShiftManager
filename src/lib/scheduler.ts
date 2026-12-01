@@ -53,9 +53,11 @@ const EXTRA_DAY_PENALTY = -300;
 const CONSECUTIVE_PENALTY = -0.1;
 const NO_EARLY_CAPABLE_PENALTY = -800;
 
-function dayCountScore(count: number): number {
+function dayCountScore(count: number, noAloneMode: boolean): number {
   if (count === 0) return -100000;
-  if (count === 1) return -10000;
+  // In No Alone Mode a lone person gets removed afterwards, so that day ends up empty AND the
+  // person loses a shift. Score it worse than an empty day so the search places them elsewhere.
+  if (count === 1) return noAloneMode ? -100000 + MISSING_TARGET_DAY_PENALTY : -10000;
   if (count === 2) return 1000;
   if (count === 3) return 500;
   if (count === 4) return -5000;
@@ -218,7 +220,7 @@ export function generateSchedule(
     if (empIndex === order.length) {
       let score = currentScore;
       for (let i = 0; i < openDays.length; i++) {
-        score += dayCountScore(dayCounts[i]);
+        score += dayCountScore(dayCounts[i], noAloneMode);
         if (dayCounts[i] > 0 && earlyCapableCounts[i] === 0) score += NO_EARLY_CAPABLE_PENALTY;
       }
       if (score > bestScore) {

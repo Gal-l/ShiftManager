@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Calendar as CalendarIcon, Lock, Unlock, Sunrise, TriangleAlert, Plus } from 'lucide-react';
+import { Calendar as CalendarIcon, Lock, Unlock, Sunrise, TriangleAlert, Plus, Users, ArrowRightLeft } from 'lucide-react';
 import { DAYS, EMPLOYEES, Preference, Shift } from '../lib/scheduler';
 import { getDateForDay } from '../lib/dateUtils';
 
@@ -33,6 +33,8 @@ export default function ScheduleCalendar({
 }: ScheduleCalendarProps) {
   const [draggedShift, setDraggedShift] = useState<{ employee: string; originalDay: string } | null>(null);
   const [addEmployeeDay, setAddEmployeeDay] = useState<string | null>(null);
+  // Tap-to-move (drag-and-drop doesn't work on phones)
+  const [moveFrom, setMoveFrom] = useState<{ employee: string; day: string } | null>(null);
   const [dragOverDay, setDragOverDay] = useState<string | null>(null);
 
   if (hiddenMessage) {
@@ -75,7 +77,7 @@ export default function ScheduleCalendar({
           isPassed && 'passed-day',
           isToday && 'today',
           showShortOutline && `short-${staffClass}`,
-          addEmployeeDay === day && 'raised',
+          (addEmployeeDay === day || moveFrom?.day === day) && 'raised',
           dragOverDay === day && 'drag-over',
         ].filter(Boolean).join(' ');
 
@@ -97,7 +99,7 @@ export default function ScheduleCalendar({
               </div>
               <div className="day-header-right">
                 <span className={`staff-pill ${staffClass}`} title={`${count} scheduled (target ${TARGET_PER_DAY})`}>
-                  {count}/{TARGET_PER_DAY}
+                  <Users size={12} /> {count}
                 </span>
                 {isCurrentView && (isAdmin ? (
                   <button
@@ -129,9 +131,19 @@ export default function ScheduleCalendar({
                     onDragStart={() => setDraggedShift({ employee: s.employee, originalDay: s.day })}
                     onDragEnd={() => { setDraggedShift(null); setDragOverDay(null); }}
                   >
-                    <span className="chip-name">
-                      {s.employee} {status === 'prefer' && <span className="chip-sparkle">✨</span>}
-                    </span>
+                    {editMode ? (
+                      <button
+                        className="chip-name chip-move-btn"
+                        onClick={() => { setAddEmployeeDay(null); setMoveFrom({ employee: s.employee, day: s.day }); }}
+                        title={`Move ${s.employee} to another day`}
+                      >
+                        {s.employee} {status === 'prefer' && <span className="chip-sparkle">✨</span>}
+                      </button>
+                    ) : (
+                      <span className="chip-name">
+                        {s.employee} {status === 'prefer' && <span className="chip-sparkle">✨</span>}
+                      </span>
+                    )}
                     <span className="chip-actions">
                       {editMode ? (
                         <>
@@ -167,7 +179,30 @@ export default function ScheduleCalendar({
 
             {editMode && (
               <div className="add-shift">
-                {addEmployeeDay === day ? (
+                {moveFrom?.day === day ? (
+                  <div className="add-shift-popover">
+                    <div className="add-shift-popover-header">
+                      <span><ArrowRightLeft size={12} className="inline-icon" /> Move {moveFrom.employee} to</span>
+                      <button className="icon-btn" onClick={() => setMoveFrom(null)} title="Close">&times;</button>
+                    </div>
+                    <div className="add-shift-popover-list">
+                      {DAYS.filter(d => d !== day).map(d => {
+                        const taken = schedule.some(x => x.employee === moveFrom.employee && x.day === d);
+                        return (
+                          <button
+                            key={d}
+                            className="glass-button compact"
+                            disabled={taken}
+                            title={taken ? `${moveFrom.employee} is already on ${d}` : undefined}
+                            onClick={() => { onMoveShift(moveFrom.employee, day, d); setMoveFrom(null); }}
+                          >
+                            {d}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : addEmployeeDay === day ? (
                   <div className="add-shift-popover">
                     <div className="add-shift-popover-header">
                       <span>Add to {day}</span>
@@ -190,7 +225,7 @@ export default function ScheduleCalendar({
                     </div>
                   </div>
                 ) : (
-                  <button className="glass-button add-shift-btn" onClick={() => setAddEmployeeDay(day)}>
+                  <button className="glass-button add-shift-btn" onClick={() => { setMoveFrom(null); setAddEmployeeDay(day); }}>
                     <Plus size={14} /> Add
                   </button>
                 )}

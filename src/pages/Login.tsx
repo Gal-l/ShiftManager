@@ -4,6 +4,7 @@ import { EMPLOYEES } from '../lib/scheduler';
 import { LogIn, Unlock, Crown } from 'lucide-react';
 
 import { subscribeToPushNotifications } from '../lib/push';
+import { AnimatedLogo, HexField } from '../components/LoginHero';
 
 export default function Login() {
   const [selectedUser, setSelectedUser] = useState<string | null>(null);
@@ -61,6 +62,12 @@ export default function Login() {
 
   return (
     <div className="auth-container">
+      <HexField />
+      <div className="login-hero">
+        <AnimatedLogo />
+        <h1 className="login-title gradient-text">PickoShifts</h1>
+        <p className="login-tagline">Shift planning for the Picko team</p>
+      </div>
       <div className="glass-panel auth-card">
         {!isUnlocked ? (
           <>
@@ -81,7 +88,7 @@ export default function Login() {
                   if (e.key === 'Enter') handleUnlock();
                 }}
                 className={`text-input ${error ? 'error' : ''}`}
-                autoFocus
+                autoFocus={window.matchMedia('(pointer: fine)').matches}
               />
               {error && <p className="input-error">Incorrect password. Hint: Operator</p>}
             </div>
@@ -127,6 +134,7 @@ export default function Login() {
           </>
         )}
       </div>
+      <p className="login-version">{__APP_VERSION__}</p>
     </div>
   );
 }

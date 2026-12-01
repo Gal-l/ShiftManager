@@ -15,19 +15,21 @@ function App() {
 
   return (
     <>
-      <header className="app-header">
-        <a href="/" className="logo-container" onClick={(e) => { e.preventDefault(); navigate('/'); }}>
-          <img src="/logo.png" alt="PickoShifts Logo" className="logo-image" />
-          <h1 className="gradient-text">PickoShifts</h1>
-          <span className="app-version">{__APP_VERSION__}</span>
-        </a>
-        {location.pathname === '/dashboard' && (
-          <button className="glass-button compact" onClick={handleLogout} title="Switch user / log out">
-            <LogOut size={16} />
-            <span className="hide-on-small">Switch user</span>
-          </button>
-        )}
-      </header>
+      {location.pathname !== '/' && (
+        <header className="app-header">
+          <a href="/" className="logo-container" onClick={(e) => { e.preventDefault(); navigate('/'); }}>
+            <img src="/logo.png" alt="PickoShifts Logo" className="logo-image" />
+            <h1 className="gradient-text">PickoShifts</h1>
+            <span className="app-version">{__APP_VERSION__}</span>
+          </a>
+          {location.pathname === '/dashboard' && (
+            <button className="glass-button compact" onClick={handleLogout} title="Switch user / log out">
+              <LogOut size={16} />
+              <span className="hide-on-small">Switch user</span>
+            </button>
+          )}
+        </header>
+      )}
 
       <main className="main-content">
         <Routes>
